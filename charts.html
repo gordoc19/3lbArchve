@@ -1,0 +1,21 @@
+<!doctype html><html><head><link rel='stylesheet' href='style.css'><script src='https://cdn.jsdelivr.net/npm/chart.js'></script></head><body>
+<nav><a href='index.html'>Dashboard</a><a href='year.html'>Year View</a><a href='charts.html'>Charts</a></nav><h1>Charts</h1>
+From <select id='a'></select> To <select id='b'></select><div id='out'></div>
+<script src='robots.js'></script><script src='app.js'></script>
+<script>
+let years=[...new Set(ROBOTS.map(x=>+x.Year))].sort((x,y)=>x-y);
+a.innerHTML=years.map(y=>`<option>${y}</option>`).join('');
+b.innerHTML=a.innerHTML; b.value=years[years.length-1];
+function table(title,data){
+ return '<h2>'+title+'</h2><table><tr><th>Item</th><th>Count</th></tr>'+Object.entries(data).sort((a,b)=>b[1]-a[1]).map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')+'</table>';
+}
+function render(){
+ let rows=ROBOTS.filter(r=>+r.Year>=+a.value && +r.Year<=+b.value);
+ let w=count(rows.flatMap(r=>normalizeWeapon(r['Weapon Electronics'])));
+ let d=count(rows.flatMap(r=>normalizeDrive(r['Drive Electronics'])));
+ let bat=count(rows.map(r=>r['Battery']).filter(Boolean));
+ let arc=count(rows.map(r=>r['Archetype']).filter(Boolean));
+ out.innerHTML=table('Weapon Electronics',w)+table('Robot Archetype Instances',arc)+table('Robot Battery Instances',bat)+table('Robot Drive Electronics',d);
+}
+a.onchange=render;b.onchange=render;render();
+</script></body></html>

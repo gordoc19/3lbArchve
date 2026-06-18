@@ -1,0 +1,6 @@
+<!doctype html><html><head><link rel='stylesheet' href='style.css'></head><body><nav><a href='index.html'>Dashboard</a><a href='year.html'>Year View</a><a href='charts.html'>Charts</a></nav><h1>Year View</h1>
+<select id='s'></select><div id='r'></div><script src='robots.js'></script><script>
+let years=[...new Set(ROBOTS.map(x=>x.Year))].sort(); s.innerHTML=years.map(y=>`<option>${y}</option>`).join('');
+function draw(){let y=s.value; let rows=ROBOTS.filter(r=>r.Year==y); r.innerHTML='<table><tr><th>Robot</th><th>Family</th><th>Archetype</th></tr>'+rows.map(x=>`<tr><td>${x['Robot Name']}</td><td>${x['Robot Family']}</td><td>${x['Archetype']}</td></tr>`).join('')+'</table>';}
+s.onchange=draw; draw();
+</script></body></html>
