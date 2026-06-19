@@ -1,1 +1,6 @@
-body{font-family:Arial;margin:20px}nav a{margin-right:15px}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px 8px}canvas{max-width:1000px}
+
+body{font-family:Arial,sans-serif;max-width:1500px;margin:auto;padding:20px}
+nav a{margin-right:15px} .card{display:inline-block;border:1px solid #ccc;padding:10px 20px;margin:5px}
+table{border-collapse:collapse;width:100%;margin-bottom:20px} td,th{border:1px solid #ccc;padding:6px}
+canvas{max-height:350px;margin-bottom:40px}
+.controls{margin:10px 0}

@@ -1,21 +1,30 @@
-<!doctype html><html><head><link rel='stylesheet' href='style.css'><script src='https://cdn.jsdelivr.net/npm/chart.js'></script></head><body>
-<nav><a href='index.html'>Dashboard</a><a href='year.html'>Year View</a><a href='charts.html'>Charts</a></nav><h1>Charts</h1>
-From <select id='a'></select> To <select id='b'></select><div id='out'></div>
-<script src='robots.js'></script><script src='app.js'></script>
-<script>
-let years=[...new Set(ROBOTS.map(x=>+x.Year))].sort((x,y)=>x-y);
-a.innerHTML=years.map(y=>`<option>${y}</option>`).join('');
-b.innerHTML=a.innerHTML; b.value=years[years.length-1];
-function table(title,data){
- return '<h2>'+title+'</h2><table><tr><th>Item</th><th>Count</th></tr>'+Object.entries(data).sort((a,b)=>b[1]-a[1]).map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')+'</table>';
+<!doctype html><html><head>
+<link rel='stylesheet' href='style.css'><script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+</head><body><nav><a href='index.html'>Dashboard</a> <a href='year.html'>Year View</a> <a href='charts.html'>Charts</a></nav>
+<h1>Charts</h1><div class='controls'>From <select id='s'></select> To <select id='e'></select></div>
+<div id='tables'></div>
+<canvas id='g1'></canvas><canvas id='g2'></canvas><canvas id='g3'></canvas><canvas id='g4'></canvas>
+<script src='app.js'></script><script>
+let charts=[];
+load().then(r=>{
+let ys=[...new Set(r.map(x=>+x.Year))].sort((a,b)=>a-b);
+s.innerHTML=e.innerHTML=ys.map(y=>`<option>${y}</option>`).join(''); e.value=ys.at(-1);
+function mk(canvas,title,obj){
+return new Chart(canvas,{type:'bar',data:{labels:Object.keys(obj),datasets:[{label:title,data:Object.values(obj)}]}});
 }
 function render(){
- let rows=ROBOTS.filter(r=>+r.Year>=+a.value && +r.Year<=+b.value);
- let w=count(rows.flatMap(r=>normalizeWeapon(r['Weapon Electronics'])));
- let d=count(rows.flatMap(r=>normalizeDrive(r['Drive Electronics'])));
- let bat=count(rows.map(r=>r['Battery']).filter(Boolean));
- let arc=count(rows.map(r=>r['Archetype']).filter(Boolean));
- out.innerHTML=table('Weapon Electronics',w)+table('Robot Archetype Instances',arc)+table('Robot Battery Instances',bat)+table('Robot Drive Electronics',d);
+let rows=r.filter(x=>+x.Year>=+s.value && +x.Year<=+e.value);
+let weapon=count(rows.flatMap(x=>cleanWeapon(x['Weapon Electronics'])));
+let arch=count(rows.map(x=>x['Archetype']));
+let batt=count(rows.map(x=>x['Battery']));
+let drive=count(rows.map(x=>cleanDrive(x['Drive Electronics'])));
+tables.innerHTML='<h2>Weapon Electronics</h2>'+table(weapon)+'<h2>Archetypes</h2>'+table(arch)+'<h2>Batteries</h2>'+table(batt)+'<h2>Drive Electronics</h2>'+table(drive);
+charts.forEach(c=>c.destroy()); charts=[];
+charts.push(mk(g1,'Weapon Electronics',weapon));
+charts.push(mk(g2,'Archetypes',arch));
+charts.push(mk(g3,'Batteries',batt));
+charts.push(mk(g4,'Drive Electronics',drive));
 }
-a.onchange=render;b.onchange=render;render();
+s.onchange=e.onchange=render; render();
+});
 </script></body></html>

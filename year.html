@@ -1,6 +1,13 @@
-<!doctype html><html><head><link rel='stylesheet' href='style.css'></head><body><nav><a href='index.html'>Dashboard</a><a href='year.html'>Year View</a><a href='charts.html'>Charts</a></nav><h1>Year View</h1>
-<select id='s'></select><div id='r'></div><script src='robots.js'></script><script>
-let years=[...new Set(ROBOTS.map(x=>x.Year))].sort(); s.innerHTML=years.map(y=>`<option>${y}</option>`).join('');
-function draw(){let y=s.value; let rows=ROBOTS.filter(r=>r.Year==y); r.innerHTML='<table><tr><th>Robot</th><th>Family</th><th>Archetype</th></tr>'+rows.map(x=>`<tr><td>${x['Robot Name']}</td><td>${x['Robot Family']}</td><td>${x['Archetype']}</td></tr>`).join('')+'</table>';}
-s.onchange=draw; draw();
+<!doctype html><html><head><link rel='stylesheet' href='style.css'></head><body>
+<nav><a href='index.html'>Dashboard</a> <a href='year.html'>Year View</a> <a href='charts.html'>Charts</a></nav>
+<h1>Year View</h1><div class='controls'><select id='yr'></select><input id='search' placeholder='Search'></div><div id='out'></div>
+<script src='app.js'></script><script>
+load().then(r=>{
+let ys=[...new Set(r.map(x=>x.Year))].sort(); yr.innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
+function draw(){
+let rows=r.filter(x=>x.Year==yr.value && (x['Robot Name']+' '+x['Robot Family']).toLowerCase().includes(search.value.toLowerCase()));
+out.innerHTML='<table><tr><th>Robot</th><th>Family</th><th>Archetype</th></tr>'+rows.map(z=>`<tr><td>${z['Robot Name']}</td><td>${z['Robot Family']}</td><td>${z['Archetype']}</td></tr>`).join('')+'</table>';
+}
+yr.onchange=search.oninput=draw; draw();
+});
 </script></body></html>
