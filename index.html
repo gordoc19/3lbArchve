@@ -1,5 +1,14 @@
-<!doctype html><html><head><link rel='stylesheet' href='style.css'></head><body>
-<nav><a href='index.html'>Dashboard</a> <a href='year.html'>Year View</a> <a href='charts.html'>Charts</a></nav>
-<h1>3lb Robot Archive Dashboard</h1>
-<p>v4 rebuild with improved normalization and independent chart filters.</p>
-</body></html>
+<!doctype html><html><head>
+<link rel='stylesheet' href='style.css'><script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
+</head><body><nav><a href='index.html'>Dashboard</a> <a href='year.html'>Year View</a> <a href='charts.html'>Charts</a></nav>
+<h1>3lb Robot Archive Dashboard</h1><div id='cards'></div><div id='yearTable'></div><div id='archTable'></div><canvas id='chart'></canvas>
+<script src='app.js'></script><script>
+load().then(r=>{
+cards.innerHTML=`<div class="card">Total Entries: ${r.length}</div>`;
+let years={},arch={};
+r.forEach(x=>{years[x.Year]=(years[x.Year]||0)+1;if(valid(x.Archetype))arch[x.Archetype]=(arch[x.Archetype]||0)+1;});
+yearTable.innerHTML='<h2>Robots by Year</h2>'+table(years);
+archTable.innerHTML='<h2>Robots by Archetype</h2>'+table(arch);
+new Chart(chart,{type:'line',data:{labels:Object.keys(years).sort(),datasets:[{label:'Entries',data:Object.keys(years).sort().map(y=>years[y])}]}});
+});
+</script></body></html>
