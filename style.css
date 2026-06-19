@@ -1,6 +1,10 @@
 
-body{font-family:Arial,sans-serif;max-width:1500px;margin:auto;padding:20px}
-nav a{margin-right:15px} .card{display:inline-block;border:1px solid #ccc;padding:10px 20px;margin:5px}
-table{border-collapse:collapse;width:100%;margin-bottom:20px} td,th{border:1px solid #ccc;padding:6px}
-canvas{max-height:350px;margin-bottom:40px}
+body{font-family:Arial,sans-serif;max-width:1800px;margin:auto;padding:20px}
+nav a{margin-right:16px}
+.section{margin:30px 0;padding:10px;border:1px solid #ddd}
 .controls{margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:4px 6px}
+canvas{max-height:450px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}}
